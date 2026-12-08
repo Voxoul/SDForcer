@@ -1,0 +1,6 @@
+[submodule "o-voxel/third_party/eigen"]
+	path = o-voxel/third_party/eigen
+	url = https://gitlab.com/libeigen/eigen.git
+[submodule "third_party/SUPRA-Tex"]
+	path = third_party/SUPRA-Tex
+	url = https://github.com/Supra-3D/SUPRA-Tex

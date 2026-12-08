@@ -1,0 +1,190 @@
+{
+  "1": {
+    "class_type": "Pixal3DSDForcerLoadImage",
+    "inputs": {
+      "image": "example.png"
+    },
+    "_meta": {
+      "title": "Input Image"
+    }
+  },
+  "2": {
+    "class_type": "Pixal3DSDForcerLoadPipeline",
+    "inputs": {
+      "model": "checkpoints/SDForcer",
+      "low_vram": false
+    },
+    "_meta": {
+      "title": "Load Pipeline"
+    }
+  },
+  "3": {
+    "class_type": "Pixal3DSDForcerPreprocessImage",
+    "inputs": {
+      "pipeline": [
+        "2",
+        0
+      ],
+      "image": [
+        "1",
+        0
+      ],
+      "mask": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Preprocess Image"
+    }
+  },
+  "4": {
+    "class_type": "PreviewImage",
+    "inputs": {
+      "images": [
+        "3",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Preprocessed Image"
+    }
+  },
+  "5": {
+    "class_type": "Pixal3DSDForcerEstimateCamera",
+    "inputs": {
+      "pipeline": [
+        "2",
+        0
+      ],
+      "input": [
+        "3",
+        0
+      ],
+      "fov": -1.0,
+      "supra_tex_root": "third_party/SUPRA-Tex"
+    },
+    "_meta": {
+      "title": "Estimate Camera"
+    }
+  },
+  "6": {
+    "class_type": "Pixal3DSDForcerPredictMaterial",
+    "inputs": {
+      "pipeline": [
+        "2",
+        0
+      ],
+      "input": [
+        "3",
+        0
+      ],
+      "tiles": 3,
+      "tile_dda": true,
+      "head_box": "auto",
+      "material_gpus": "",
+      "supra_tex_root": "third_party/SUPRA-Tex",
+      "material_deps": "third_party/material_deps"
+    },
+    "_meta": {
+      "title": "Predict Material"
+    }
+  },
+  "7": {
+    "class_type": "PreviewImage",
+    "inputs": {
+      "images": [
+        "6",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Albedo"
+    }
+  },
+  "8": {
+    "class_type": "PreviewImage",
+    "inputs": {
+      "images": [
+        "6",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Metallic / Roughness"
+    }
+  },
+  "9": {
+    "class_type": "Pixal3DSDForcerGenerate",
+    "inputs": {
+      "pipeline": [
+        "2",
+        0
+      ],
+      "input": [
+        "3",
+        0
+      ],
+      "camera": [
+        "5",
+        0
+      ],
+      "material": [
+        "6",
+        0
+      ],
+      "seed": 2026,
+      "resolution": "1536",
+      "ss_steps": 12,
+      "shape_steps": 20,
+      "tex_steps": 20,
+      "max_num_tokens": 49152,
+      "injection": true,
+      "rho_lo": 0.1,
+      "rho_hi": 0.3,
+      "t_stop": 0.0,
+      "far_component_gap": 15.0,
+      "far_component_area": 0.001
+    },
+    "_meta": {
+      "title": "Generate (1536 cascade)"
+    }
+  },
+  "10": {
+    "class_type": "Pixal3DSDForcerExportGLB",
+    "inputs": {
+      "pipeline": [
+        "2",
+        0
+      ],
+      "mesh": [
+        "9",
+        0
+      ],
+      "remesh": true,
+      "remesh_project": 0.85,
+      "decimation_target": 1000000,
+      "texture_size": 4096,
+      "texture_format": "webp",
+      "filename_prefix": "3d/pixal3d_sdforcer_1536"
+    },
+    "_meta": {
+      "title": "Export GLB"
+    }
+  },
+  "11": {
+    "class_type": "Preview3DAdvanced",
+    "inputs": {
+      "model_3d": [
+        "10",
+        0
+      ],
+      "viewport_state": "",
+      "width": 1024,
+      "height": 1024
+    },
+    "_meta": {
+      "title": "GLB Preview"
+    }
+  }
+}
