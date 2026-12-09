@@ -11,7 +11,7 @@
   <a href="#demo"><img src="https://img.shields.io/badge/%F0%9F%8E%AE%20Demo-276cb4.svg" height="22px"></a>
   <a href="#comfyui"><img src="https://img.shields.io/badge/%F0%9F%A7%B8%20ComfyUI-7c3aed.svg" height="22px"></a>
   <a href="https://huggingface.co/Voxoul/SDForcer"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-d96902.svg" height="22px"></a>
-  <img src="https://img.shields.io/badge/arXiv-coming%20soon-b5212f.svg?logo=arxiv" height="22px">
+  <a href="https://arxiv.org/abs/2612.12775"><img src="https://img.shields.io/badge/arXiv-2612.12775-b5212f.svg?logo=arxiv" height="22px"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" height="22px"></a>
 </div>
 
@@ -27,7 +27,7 @@
 - [x] **Dec 2026**: SDForcer shape VAE released: data preparation, training, encoding and reconstruction. 🧠
 - [x] **Dec 2026**: Pixal3D-SDForcer image-to-3D inference code and Gradio demo released. 🎨
 - [x] **Dec 2026**: ComfyUI workflow released: full image-to-3D generation (shape + texture). 🧸
-- [ ] arXiv paper (coming soon). 📄
+- [x] **Dec 2026**: arXiv paper released ([2612.12775](https://arxiv.org/abs/2612.12775)). 📄
 
 ## 🧩 Overview
 
@@ -332,4 +332,10 @@ This work is built upon [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) and 
 If this repository helps with your research or projects, consider giving it a star ⭐ and citing our paper:
 
 ```bibtex
+@article{cao2026sdforcer,
+  title   = {SDForcer: Cell-Local Surface-Distance Forcing for O-Voxel Shape Autoencoding},
+  author  = {Cao, Shengming and Zhang, Jiaming and Wang, Zhenkai and Ma, Yuchi and Hou, Xinglin},
+  journal = {arXiv preprint arXiv:2612.12775},
+  year    = {2026}
+}
 ```
