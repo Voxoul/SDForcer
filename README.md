@@ -37,6 +37,10 @@ This repository contains the shape VAE (data preparation, training, encoding, re
 
 Models: [Voxoul/SDForcer](https://huggingface.co/Voxoul/SDForcer) on Hugging Face (shape VAE and image-to-3D models; the third-party models are downloaded separately, see [Third-party models](#third-party-models)).
 
+<div align="center">
+  <video src="https://github.com/user-attachments/assets/58348ee7-40de-4fcd-9db1-7c51f95c1fca" width="100%" controls autoplay loop muted playsinline></video>
+</div>
+
 ## 🧠 Model
 
 **Encoder** (`SDForcerShapeEncoder`). Per active voxel, the input is the dual vertex (3), the intersection flags of the three owned edges (3) and the unsigned distance at the 8 voxel corners (8). The network is the TRELLIS.2 sparse encoder.
